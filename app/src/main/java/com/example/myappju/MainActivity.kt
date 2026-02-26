@@ -1,77 +1,132 @@
-package com.example.myappju
+package com.example.perfil
+
+import android.R
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CardElevation
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.myappju.ui.theme.MyappJUTheme
-
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContent {
-
+            PerfilScreen()
         }
     }
 }
 
 
-@Preview(showSystemUi = true)
+
 @Composable
-fun MiPresentacion(modifier: Modifier = Modifier) {
-    card(
+@Preview
+fun PerfilScreen() {
+    Box(
         modifier = Modifier
-            .padding(16.dp)
-            .fillMaxSize(),
-        elevation =
-            CardDefaults.cardElevation(defaultElevation = 8.dp)
-    )
-    Column(
-        modifier = modifier.padding(130.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .fillMaxSize()
+            .background(Color(0xFF1C1F2E)), // Fondo oscuro
+        contentAlignment = Alignment.Center
     ) {
-        val imagen = painterResource(id = R.drawable.mambo)
-
-        Image(
-            painter = imagen,
-            contentDescription = "4hoka",
+        Card(
             modifier = Modifier
-                .size(120.dp)
-                .clip(CircleShape)
-        )
-        Spacer(modifier = Modifier.height(12.dp))
-        Text( text = "Jesús Urbiñez",  fontWeight = FontWeight.Bold,
-            fontSize = 20.sp)
+                .padding(20.dp)
+                .fillMaxWidth(), shape = RoundedCornerShape(20.dp)
+        ) {
+            Column(
+                modifier = Modifier.padding(20.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
 
+                // Imagen circular
+                Image(
+                    painter = painterResource(id = R.drawable.ic_delete),
+                    contentDescription = "Foto de perfil",
+                    modifier = Modifier
+                        .size(100.dp)
+                        .clip(CircleShape)
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Nombre
+                Text(
+                    text = "Jesús Urbiñez", fontSize = 22.sp, fontWeight = FontWeight.Bold
+                )
+
+                // Profesión
+                Text(
+                    text = "Desarrollador Móvil Jr.", color = Color.Blue, fontSize = 14.sp
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                Divider()
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                InfoItem("EDAD", "20 años")
+                InfoItem("CORREO", "Jurbinez@unab.edu.co")
+                InfoItem("CIUDAD", "Bucaramanga, Colombia")
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                Divider()
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Text(
+                    text = "SOBRE MI MATERIA FAVORITA",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 12.sp
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Text(
+                    text = "Me apasiona el Desarrollo de Aplicaciones Móviles porque permite transformar ideas en herramientas tangibles que las personas usan a diario. Me encanta el reto de diseñar interfaces intuitivas.",
+                    fontSize = 13.sp
+                )
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                Button(
+                    onClick = { },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Text("Contactar conmigo")
+                }
+            }
+        }
     }
 }
 
-fun card(
-    modifier: Modifier,
-    elevation: CardElevation
-) {
+@Composable
+fun InfoItem(titulo: String, valor: String) {
+    Column(
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Text(
+            text = titulo, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color.Gray
+        )
+        Text(
+            text = valor, fontSize = 14.sp
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+    }
 }
